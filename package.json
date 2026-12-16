@@ -1,0 +1,23 @@
+{
+  "name": "tectonic",
+  "version": "1.0.0",
+  "main": "index.js",
+  "license": "MIT",
+  "scripts": {
+    "clean": "rm -rf _site && mkdir _site",
+    "build": "webpack --mode production && yarn clean && yarn build:cp",
+    "build:cp": "cp -r ./dist/** ./_site && cp -r ./public/** ./_site && yarn sass",
+    "sass": "node-sass _sass/ -o _site/css"
+  },
+  "devDependencies": {
+    "ts-loader": "^9.5.1",
+    "typescript": "^5.5.4",
+    "webpack": "^5.94.0",
+    "webpack-cli": "^5.1.4",
+    "webpack-dev-server": "^5.1.0"
+  },
+  "dependencies": {
+    "node-sass": "^9.0.0",
+    "sass": "^1.78.0"
+  }
+}
