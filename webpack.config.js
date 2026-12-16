@@ -1,34 +1,51 @@
 const path = require('path');
+const HtmlWebpackPlugin = require('html-webpack-plugin');
+const MiniCssExtractPlugin = require('mini-css-extract-plugin');
+const CopyPlugin = require('copy-webpack-plugin');
 
-// https://medium.com/@robinviktorsson/setting-up-a-modern-typescript-project-with-webpack-no-framework-541cc007c46f
+const dir = 'dist'
 
 module.exports = {
-  entry: './src/index.ts',
+  entry: [
+    './src/index.ts',
+    './_sass/styles.scss'
+  ],
   output: {
     filename: 'bundle.js',
-    path: path.resolve(__dirname, '_site'),
+    path: path.resolve(__dirname, dir),
     clean: true,
   },
   resolve: {
-    extensions: ['.tsx', '.ts', '.js'],
+    extensions: ['.ts', '.js'],
   },
   module: {
     rules: [
-      {
-        test: /\.tsx?$/,
+      { 
+        test: /\.ts$/,
         use: 'ts-loader',
-        exclude: /node_modules/,
+        exclude: /node_modules/
       },
       {
-        test: /\.css$/,
-        use: ['style-loader', 'css-loader'],
-      }
+        test: /\.scss$/,
+        use: [MiniCssExtractPlugin.loader, 'css-loader', 'sass-loader'],
+      },
     ],
   },
-  mode: 'production',
+  plugins: [
+    new HtmlWebpackPlugin({ template: './public/index.html' }),
+    new MiniCssExtractPlugin({ filename: 'css/styles.css' }),
+    new CopyPlugin({
+      patterns: [{
+        from: 'public',
+        globOptions: { ignore: ['**/index.html'] },
+        noErrorOnMissing: true,
+      }],
+    }),
+  ],
   devServer: {
-    static: path.resolve(__dirname, '_site'),
+    static: path.resolve(__dirname, dir),
     port: 8080,
+    watchFiles: ['public/**/*'],
     open: true,
   },
 };
