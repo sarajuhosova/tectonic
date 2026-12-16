@@ -1,4 +1,3 @@
-import { PartialSolution } from '../solver/types'
 import { Dimensions, Frame, Grid, Group, Position, Solution } from '../types'
 import { equalPosition, north, west, south, east } from './position'
 import { max } from './util'

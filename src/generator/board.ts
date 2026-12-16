@@ -1,43 +1,49 @@
-import { getSurroundingPositions } from '../helper/position';
+import { equalPosition, getNeighbours, getSurroundingPositions } from '../helper/position';
+import { shuffle } from '../helper/util';
 import { Dimensions, Grid, Group, Position } from '../types';
 
-class GridFactory {
+export class GridFactory {
     readonly dimensions: Dimensions
-    status: boolean[][]
+    status: boolean[][] = []
     unassigned: number
-    grid: Grid
+    grid: Grid = []
 
     constructor(dimensions: Dimensions) {
         this.dimensions = dimensions
-        this.status = new Array(dimensions.height).fill(new Array(dimensions.width).fill(false))
+        this.status = new Array(dimensions.height)
+            .fill(undefined)
+            .map(() => new Array(dimensions.width).fill(false))
         this.unassigned = dimensions.height * dimensions.width
-        this.grid = []
     }
 
     isDone(): boolean {
-        return this.unassigned <= 0
+        return this.getUnassigned().length <= 0
     }
 
-    getSurroundingUnassigned(p: Position): Position[] {
-        return getSurroundingPositions(p, this.dimensions)
+    getUnassignedNeighbours(p: Position): Position[] {
+        return getNeighbours(p, this.dimensions)
             .filter(n => !this.status[n.row][n.column])
     }
 
     getUnassigned(): Position[] {
         const result = []
-        for (let row = 0; row <= this.status.length; row++) {
-            for (let column = 0; column <= this.status[0].length; column++) {
+        for (let row = 0; row < this.status.length; row++) {
+            for (let column = 0; column < this.status[0].length; column++) {
                 if (!this.status[row][column]) result.push({ row, column })
             }
         }
         return result
     }
 
-    getNextUnassigned(): Position {
+    getNextUnassigned(): Position | undefined {
         const unassigned = this.getUnassigned()
+
+        if (unassigned.length <= 0) return undefined
+
+        shuffle(unassigned)
         unassigned.sort((a, b) => {
-            const x = this.getSurroundingUnassigned(a).length
-            const y = this.getSurroundingUnassigned(b).length
+            const x = this.getUnassignedNeighbours(a).length
+            const y = this.getUnassignedNeighbours(b).length
             return (x < y) ? -1 : ((x > y) ? 1 : 0)
         })
         return unassigned[0]
@@ -50,6 +56,7 @@ class GridFactory {
         }
         this.unassigned = this.unassigned - group.length
     }
+
 }
 
 function getTargetSize(): number {
@@ -66,23 +73,26 @@ function makeGroup(factory: GridFactory): Group {
     const targetSize = getTargetSize()
     const group: Group = []
 
-    let next = factory.getNextUnassigned()
+    let next = factory.getNextUnassigned()!
     const neighbours: Position[] = []
+    group.push(next)
     while (group.length < targetSize) {
-        group.push(next)
-        const newNeighbours = factory.getSurroundingUnassigned(next)
-            .filter(n => !neighbours.includes(n) && !group.includes(n))
+        const newNeighbours = factory.getUnassignedNeighbours(next)
+            .filter(p => !neighbours.some(n => equalPosition(p, n))
+                && !group.some(g => equalPosition(p, g)))
         neighbours.push(...newNeighbours)
 
         if (neighbours.length <= 0) break
 
+        shuffle(neighbours)
         next = neighbours.shift()!
+        group.push(next)
     }
 
     return group
 }
 
-function generateBoard2(dimensions: Dimensions): Grid {
+export default function generateBoard(dimensions: Dimensions): Grid {
     const factory = new GridFactory(dimensions)
 
     while (!factory.isDone()) {
@@ -91,40 +101,4 @@ function generateBoard2(dimensions: Dimensions): Grid {
     }
 
     return factory.grid
-}
-
-
-export default function generateBoard(dimensions: Dimensions): Grid {
-    return [
-        [
-            { row: 0, column: 0 },
-            { row: 1, column: 0 },
-            { row: 2, column: 0 },
-            { row: 3, column: 0 }
-        ],
-        [
-            { row: 0, column: 1 },
-            { row: 1, column: 1 },
-            { row: 2, column: 1 },
-            { row: 3, column: 1 },
-            { row: 3, column: 2 }
-        ],
-        [
-            { row: 0, column: 2 },
-            { row: 0, column: 3 }
-        ],
-        [
-            { row: 1, column: 2 },
-            { row: 1, column: 3 },
-            { row: 0, column: 4 },
-            { row: 1, column: 4 },
-            { row: 2, column: 4 }
-        ],
-        [
-            { row: 2, column: 2 },
-            { row: 2, column: 3 },
-            { row: 3, column: 3 },
-            { row: 3, column: 4 }
-        ]
-    ]
 }

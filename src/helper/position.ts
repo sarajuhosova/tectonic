@@ -29,6 +29,17 @@ export function east(position: Position): Position {
     return { row: position.row, column: position.column + 1}
 }
 
+export function inBounds(position: Position, dimensions: Dimensions) {
+    if (position.row < 0 || position.row >= dimensions.height) return false
+    if (position.column < 0 || position.column >= dimensions.width) return false
+    return true
+}
+
+export function getNeighbours(position: Position, dimensions: Dimensions): Position[] {    
+    return [north(position), east(position), south(position), west(position)]
+        .filter(p => inBounds(p, dimensions))
+}
+
 export function getSurroundingPositions(position: Position, dimensions: Dimensions): Position[] {
     const minRow = Math.max(position.row - 1, 0)
     const maxRow = Math.min(position.row + 1, dimensions.height - 1)
