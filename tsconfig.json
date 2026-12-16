@@ -5,7 +5,7 @@
     "module": "preserve",
     "moduleResolution": "bundler",
     "rootDir": "./src",
-    "outDir": "./dist",
+    "outDir": "./_site",
     "types": [],
     "strict": true,
     "sourceMap": true,
