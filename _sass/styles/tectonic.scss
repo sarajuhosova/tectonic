@@ -1,4 +1,4 @@
-@import "../colour";
+@use "../colour" as *;
 
 table {
     margin: auto;

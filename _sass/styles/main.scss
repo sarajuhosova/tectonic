@@ -1,4 +1,4 @@
-@import '../colour.scss';
+@use '../colour' as *;
 
 body {
     font-family: Avantgarde, "TeX Gyre Adventor", "URW Gothic L", sans-serif;
