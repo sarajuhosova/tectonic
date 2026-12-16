@@ -4,7 +4,7 @@ import render from "./reactions/render";
 import { setSolution } from "./reactions/state";
 
 export default function play() {
-    const game = generate(4, 5)
+    const game = generate({ height: 4, width: 5 })
 
     // set the solution to a new state
     setSolution(game)

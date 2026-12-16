@@ -1,5 +1,5 @@
 import { positionEntry } from '../helper/position';
-import { Definition, Group, Problem } from '../types';
+import { Definition, Grid, Problem } from '../types';
 
 /*
     TINY EXAMPLE
@@ -12,7 +12,7 @@ import { Definition, Group, Problem } from '../types';
 
 */
 
-const groups: Group[] = [
+const grid: Grid = [
     [
         { row: 0, column: 0 },
         { row: 1, column: 0 },
@@ -31,4 +31,4 @@ const definition: Definition = [
     positionEntry(1, 2, 1)
 ]
 
-export const problem: Problem = { groups, definition }
+export const problem: Problem = { grid, definition }

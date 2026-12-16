@@ -15,7 +15,14 @@ export type PositionMap<T> = PositionEntry<T>[]
 
 // BOARD ----------------------------------------------
 
+export type Dimensions = {
+    height: number
+    width: number
+}
+
 export type Group = Position[]
+
+export type Grid = Group[]
 
 export type Frame = {
     up: boolean,
@@ -31,7 +38,7 @@ export type Board = Frame[][]
 export type Definition = PositionMap<number>
 
 export type Problem = {
-    groups: Group[]
+    grid: Grid
     definition: Definition
 }
 

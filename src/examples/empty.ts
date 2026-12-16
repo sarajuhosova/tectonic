@@ -1,4 +1,4 @@
-import { Group, Problem } from '../types';
+import { Grid, Problem } from '../types';
 
 /*
     EMPTY
@@ -11,7 +11,7 @@ import { Group, Problem } from '../types';
 
 */
 
-const groups: Group[] = [
+const grid: Grid = [
     [
         { row: 0, column: 0 },
         { row: 1, column: 0 }
@@ -24,4 +24,4 @@ const groups: Group[] = [
     ]
 ]
 
-export const problem: Problem = { groups, definition: [] }
+export const problem: Problem = { grid, definition: [] }

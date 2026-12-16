@@ -1,5 +1,7 @@
 # Tectonic
 
+This project uses Node v26.
+
 To install all the dependencies, run
 
 ```

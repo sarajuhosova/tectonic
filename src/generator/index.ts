@@ -1,22 +1,22 @@
 import solve from '../solver';
 import fromProblem from '../solver/converter/fromProblem';
 import { getDefinition } from '../solver/converter/toProblem';
-import { Game, Problem } from '../types';
+import { Dimensions, Game, Problem } from '../types';
 import generateBoard from './board';
 import generateDefinition from './definition';
 
-export default function generate(length: number, width: number): Game {
-    var groups = undefined
+export default function generate(dimensions: Dimensions): Game {
+    var grid = undefined
     var definition = undefined
     var solution = undefined
     while (!definition) {
-        groups = generateBoard(length, width)
-        solution = solve({ groups, definition: [] })
+        grid = generateBoard(dimensions)
+        solution = solve({ grid, definition: [] })
         if (!solution) continue
-        definition = generateDefinition(getDefinition(solution), groups)
+        definition = generateDefinition(getDefinition(solution), grid)
     }
 
-    const problem: Problem = { groups: groups!, definition }
+    const problem: Problem = { grid: grid!, definition }
 
     return { start: fromProblem(problem).tiles, solution: solution! }
 }

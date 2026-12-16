@@ -1,4 +1,4 @@
-import { Position, PositionEntry, PositionMap } from '../types'
+import { Dimensions, Position, PositionEntry, PositionMap } from '../types'
 
 // POSITION -------------------------------------------
 
@@ -29,11 +29,11 @@ export function east(position: Position): Position {
     return { row: position.row, column: position.column + 1}
 }
 
-export function getSurroundingPositions(position: Position, length: number, width: number): Position[] {
+export function getSurroundingPositions(position: Position, dimensions: Dimensions): Position[] {
     const minRow = Math.max(position.row - 1, 0)
-    const maxRow = Math.min(position.row + 1, length - 1)
+    const maxRow = Math.min(position.row + 1, dimensions.height - 1)
     const minCol = Math.max(position.column - 1, 0)
-    const maxCol = Math.min(position.column + 1, width - 1)
+    const maxCol = Math.min(position.column + 1, dimensions.width - 1)
     
     const surrounding: Position[] = []
 

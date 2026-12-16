@@ -1,6 +1,33 @@
-import { Group } from '../types';
+import { Dimensions, Grid, Position } from '../types';
 
-export default function generateBoard(length: number, width: number): Group[] {
+class GridFactory {
+    dimensions: Dimensions
+    unassigned: Position[] = []
+    grid: Grid
+
+    constructor(dimensions: Dimensions) {
+        this.dimensions = dimensions
+        for (let row = 0; row < dimensions.height; row++) {
+            for (let column = 0; column < dimensions.width; column++) {
+                this.unassigned.push({ row, column })
+            }
+        }
+        this.grid = []
+    }
+
+    isDone(): boolean {
+        return this.unassigned.length <= 0
+    }
+
+    getNextUnassigned(): Position {
+        this.unassigned.sort((a, b) => {
+            return 0
+        })
+        return this.unassigned[0]
+    }
+}
+
+export default function generateBoard(dimensions: Dimensions): Grid {
     return [
         [
             { row: 0, column: 0 },
@@ -33,4 +60,11 @@ export default function generateBoard(length: number, width: number): Group[] {
             { row: 3, column: 4 }
         ]
     ]
+    // const factory = new GridFactory(dimensions)
+
+    // while (!factory.isDone()) {
+
+    // }
+
+    // return factory.grid
 }

@@ -11,13 +11,18 @@ function solveImpl(solution: PartialSolution, count: boolean = false): number {
 
     const { key: position, value: options } = solution.remaining.shift()!
 
+    const dimensions = {
+        height: solution.tiles.length,
+        width: solution.tiles[0].length
+    }
+
     var solutions = 0
     
     if (options.length > 0) {
         const tile = getByPosition(position, solution.tiles)
 
         const surrounding = unify(
-            getSurroundingPositions(position, solution.tiles.length, solution.tiles[0].length),
+            getSurroundingPositions(position, dimensions),
             tile.group
         ).map(p => getEntry(p, solution.remaining))
             .filter(entry => entry !== undefined)

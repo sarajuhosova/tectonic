@@ -1,11 +1,11 @@
-import { Definition, Group, Problem, Solution } from '../../types';
+import { Definition, Grid, Problem, Solution } from '../../types';
 import { PartialSolution } from '../types';
 
-export function getGroups(solution: PartialSolution): Group[] {
+export function getGroups(solution: PartialSolution): Grid {
     const checked: boolean[][] = new Array(solution.tiles.length)
         .fill(new Array(solution.tiles[0].length).fill(false))
 
-    const groups: Group[] = []
+    const grid: Grid = []
     for (var row = 0; row < solution.tiles.length; row++) {
         for (var column = 0; column < solution.tiles[0].length; column++) {
             if (checked[row][column]) continue
@@ -17,11 +17,11 @@ export function getGroups(solution: PartialSolution): Group[] {
                 checked[row][column] = true
             }
 
-            groups.push(group)
+            grid.push(group)
         }
     }
 
-    return groups
+    return grid
 }
 
 export function getDefinition(solution: Solution): Definition {
@@ -44,7 +44,7 @@ export function getDefinition(solution: Solution): Definition {
 
 export default function toProblem(partialSolution: PartialSolution): Problem {
     return {
-        groups: getGroups(partialSolution),
+        grid: getGroups(partialSolution),
         definition: getDefinition(partialSolution.tiles)
     }
 }

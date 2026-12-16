@@ -1,4 +1,4 @@
-import { calculateDimensions, calculateFrame, findGroup } from '../../helper/board'
+import { dimensionsFromGrid, calculateFrame, findGroup } from '../../helper/board'
 import { findByPosition, getByPosition } from '../../helper/position'
 import { getSurroundingEntries } from '../../helper/tile'
 import { shuffle } from '../../helper/util'
@@ -8,10 +8,10 @@ import { PartialSolution, PartialTile } from '../types'
 type PartialTiles = PartialTile[][]
 
 function calculateTiles(problem: Problem): PartialTiles {
-    const [length, width] = calculateDimensions(problem.groups)
+    const { height, width } = dimensionsFromGrid(problem.grid)
 
     const solution: PartialTiles = []
-    for (var row = 0; row < length; row++) {
+    for (var row = 0; row < height; row++) {
         const tiles: PartialTile[] = []
 
         for (var column = 0; column < width; column++) {
@@ -19,12 +19,12 @@ function calculateTiles(problem: Problem): PartialTiles {
             const entry = findByPosition(position, problem.definition)
 
             // get the other positions in this tile's group
-            const group = findGroup(position, problem.groups)!
+            const group = findGroup(position, problem.grid)!
                 .filter(({ row: i, column: j }) => !(i === row && j === column))
 
             // add the tile
             tiles.push({
-                frame: calculateFrame(position, problem.groups),
+                frame: calculateFrame(position, problem.grid),
                 entry,
                 defined: entry !== undefined,
                 group
