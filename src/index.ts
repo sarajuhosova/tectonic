@@ -11,6 +11,8 @@ document.getElementById('width')?.addEventListener('change', () => {
 })
 
 document.getElementById('new-game')?.addEventListener('click', () => {
-    getTectonicTable()!.innerHTML = ''
+    const table = getTectonicTable()!
+    table.innerHTML = ''
+    table.classList.remove('solved')
     play(getDimensions())
 })
