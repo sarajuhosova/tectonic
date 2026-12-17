@@ -1,7 +1,7 @@
 import { Classes } from '../constants';
 import { Frame, Solution } from '../../types';
 import { getTectonicTable } from './getters';
-import onTileClick from '../actions/onClick';
+import { onTileClick } from '../actions/onClick';
 
 export function prettyPrint(solution: Solution) {
     console.log('+' + solution[0].map(_ => '---').join('+') + '+')
@@ -27,7 +27,7 @@ function setFrame(td: HTMLTableCellElement, frame: Frame) {
     if (frame.left) td.style.borderLeft = 'black solid medium'
 }
 
-export default function render(solution: Solution) {
+function renderTable(solution: Solution) {
     const table = getTectonicTable()
 
     if (!table) return
@@ -55,4 +55,9 @@ export default function render(solution: Solution) {
     }
 
     if (selected !== undefined) selected.classList.add(Classes.TILE.SELECTED)
+}
+
+export default function render(solution: Solution) {
+    renderTable(solution)
+    document.getElementsByClassName('numbers')[0].classList.remove('hidden')
 }

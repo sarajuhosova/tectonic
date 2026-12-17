@@ -1,8 +1,6 @@
 import { Classes } from "../constants"
-import end from "../reactions/end"
 import { getSelectedTile } from "../reactions/getters"
-import { checkInput, solved, fillOne } from "../reactions/state"
-import { getCellPosition } from "../util"
+import onNumberInput from "./fill"
 
 function onArrowKey(direction: string) {
     const selected = getSelectedTile()
@@ -45,23 +43,6 @@ function onArrowKey(direction: string) {
     if (next !== null) {
         selected.classList.remove(Classes.TILE.SELECTED)
         next.classList.add(Classes.TILE.SELECTED)
-    }
-}
-
-function onNumberInput(num: number) {
-    const selected = getSelectedTile()
-
-    if (!selected || selected.classList.contains(Classes.TILE.FILLED)) return
-
-    if (checkInput(num, getCellPosition(selected))) {
-        selected.appendChild(document.createTextNode(`${num}`));
-        selected.classList.add(Classes.TILE.FILLED)
-        
-        fillOne()
-
-        if (solved()) end()
-    } else {
-        selected.classList.add(Classes.TILE.ERROR)
     }
 }
 

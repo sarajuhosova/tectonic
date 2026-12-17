@@ -1,5 +1,9 @@
 @use "../colour" as *;
 
+.game .hidden {
+    visibility: hidden;
+}
+
 table {
     margin: auto;
 }
@@ -21,10 +25,18 @@ table, td {
     text-align: center;
 
     border: black solid thin;
+
+    cursor: pointer;
 }
 
 .tile.defined {
     font-weight: bold;
+
+    cursor: default;
+}
+
+.tile.filled {
+    cursor: default;
 }
 
 .tile.selected {
@@ -38,4 +50,23 @@ table, td {
 @keyframes error {
     0%   { background-color: $red; }
     100% { background-color: $light-blue; }
+}
+
+.numbers {
+    margin-top: 1em;
+}
+
+.number {
+    // width: 5%;
+    display: inline-block;
+    margin: 0 .25em;
+    padding: .5em .5em .35em .5em;
+
+    border-radius: .5em;
+
+    cursor: pointer;
+}
+
+.number:hover {
+    background-color: $light-blue;
 }

@@ -1,3 +1,4 @@
+import onNumberInput from "./fill";
 import onKeyDown from "./onKeyDown";
 
 export default function playNavigation() {
@@ -9,4 +10,9 @@ export default function playNavigation() {
     })
 
     document.onkeydown = onKeyDown
+
+    for (let i = 1; i <= 5; i++) {
+        document.getElementById('number-' + i)!
+            .addEventListener('click', () => { onNumberInput(i) })
+    }
 }
