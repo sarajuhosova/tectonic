@@ -1,4 +1,4 @@
-import { equalPosition, getNeighbours, getSurroundingPositions } from '../helper/position';
+import { equalPosition, getNeighbours } from '../helper/position';
 import { shuffle } from '../helper/util';
 import { Dimensions, Grid, Group, Position } from '../types';
 
